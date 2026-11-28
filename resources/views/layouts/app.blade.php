@@ -8,7 +8,7 @@
 </head>
 <body>
 <nav>
-    <a href="/resumen" class="marca">⚡ TecTienda</a>
+    <a href="/resumen" class="marca">TecTienda</a>
     <span class="separador">·</span>
     <div class="nav-links">
         <a href="/resumen" class="{{ request()->is('resumen') ? 'activo' : '' }}">Tablero</a>
@@ -16,13 +16,13 @@
         <a href="/integrantes" class="{{ request()->is('integrantes*') ? 'activo' : '' }}">Integrantes</a>
         @auth
             <a href="/reporte" class="{{ request()->is('reporte') ? 'activo' : '' }}">Reporte</a>
-            <span class="usuario-saludo">👤 {{ Auth::user()->name }}</span>
+            <span class="usuario-saludo">Hola, {{ Auth::user()->name }}</span>
             <form method="POST" action="/logout" class="form-logout">
                 @csrf
                 <button type="submit" class="btn-logout">Cerrar sesión</button>
             </form>
         @else
-            <a href="/login" class="btn-login-nav {{ request()->is('login') ? 'activo' : '' }}">🔐 Iniciar sesión</a>
+            <a href="/login" class="btn-login-nav {{ request()->is('login') ? 'activo' : '' }}">Iniciar sesión</a>
         @endauth
     </div>
 </nav>
@@ -31,7 +31,7 @@
 </main>
 <footer>
     <div class="footer-inner">
-        <span><strong>⚡ TecTienda</strong> · Plataforma Web &amp; API REST (Laravel)</span>
+        <span><strong>TecTienda</strong> · Plataforma Web &amp; API REST (Laravel)</span>
         <span>Contacto: 054-123456 · Gerar Rodrigo Camma Baldeon</span>
     </div>
 </footer>

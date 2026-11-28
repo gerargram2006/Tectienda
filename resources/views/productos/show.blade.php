@@ -39,7 +39,7 @@
         </div>
 
         <div class="detalle-acciones">
-            <a href="/carrito/{{ $producto->id }}" class="btn-crear">🛒 Agregar al carrito</a>
+            <a href="/carrito/{{ $producto->id }}" class="btn-crear">Agregar al carrito</a>
             @auth
                 <a href="/productos/{{ $producto->id }}/edit" class="modulo-btn modulo-btn-primario">Editar producto</a>
             @endauth

@@ -12,9 +12,9 @@
         </div>
         <div>
             @auth
-                <span class="estado-sesion estado-auth">🟢 Sesión activa: {{ Auth::user()->name }}</span>
+                <span class="estado-sesion estado-auth">Sesión activa: {{ Auth::user()->name }}</span>
             @else
-                <span class="estado-sesion estado-guest">⚪ Modo visitante (acceso público)</span>
+                <span class="estado-sesion estado-guest">Modo visitante (acceso público)</span>
             @endauth
         </div>
     </div>
@@ -52,7 +52,7 @@
                 <span class="semana-tag">Semanas 9 – 10</span>
                 <span class="acceso-tag acceso-publico">Público</span>
             </div>
-            <h3>🧱 Estructura Base y Vistas Blade</h3>
+            <h3>Estructura Base y Vistas Blade</h3>
             <p>
                 Layout maestro (<code>layouts.app</code>), migraciones iniciales de <code>productos</code> e <code>integrantes</code> y vistas públicas con componentes Blade.
             </p>
@@ -68,7 +68,7 @@
                 <span class="semana-tag">Semanas 11 – 12</span>
                 <span class="acceso-tag acceso-auth">CRUD · Eloquent</span>
             </div>
-            <h3>📦 Gestión CRUD de Productos</h3>
+            <h3>Gestión CRUD de Productos</h3>
             <p>
                 Flujo completo de creación, edición y eliminación en <code>ProductoController</code> con protección <code>@@csrf</code> y consultas Eloquent (<code>all</code>, <code>findOrFail</code>, <code>create</code>).
             </p>
@@ -77,7 +77,7 @@
                 @auth
                     <a href="/productos/create" class="modulo-btn modulo-btn-acento">+ Nuevo producto</a>
                 @else
-                    <a href="/login" class="modulo-btn modulo-btn-secundario">🔒 Ingresar para editar</a>
+                    <a href="/login" class="modulo-btn modulo-btn-secundario">Ingresar para editar</a>
                 @endauth
             </div>
         </div>
@@ -88,7 +88,7 @@
                 <span class="semana-tag">Semana 13</span>
                 <span class="acceso-tag acceso-publico">Validación + Carrito</span>
             </div>
-            <h3>🛡️ Validaciones, Clientes y Carrito</h3>
+            <h3>Validaciones, Clientes y Carrito</h3>
             <p>
                 Migración de <code>clientes</code> con DNI único y columna <code>email</code>, reglas de validación en formularios y verificación de stock al agregar al carrito.
             </p>
@@ -106,13 +106,13 @@
                 <span class="semana-tag">Semana 14</span>
                 <span class="acceso-tag acceso-auth">Query Builder</span>
             </div>
-            <h3>📊 El Reporte del Gerente</h3>
+            <h3>El Reporte del Gerente</h3>
             <p>
                 Tablas <code>pedidos</code> y <code>categoria_id</code> en productos, consultas con <code>join</code> para ventas por cliente y <code>leftJoin</code> para detectar clientes sin compras.
             </p>
             <div class="modulo-acciones">
                 <a href="/reporte" class="modulo-btn modulo-btn-primario">
-                    @auth Ver reporte @else 🔒 Ver reporte (Login) @endauth
+                    @auth Ver reporte @else Ver reporte (requiere login) @endauth
                 </a>
             </div>
         </div>
@@ -123,7 +123,7 @@
                 <span class="semana-tag">Semana 15</span>
                 <span class="acceso-tag acceso-auth">Middleware auth/guest</span>
             </div>
-            <h3>🔐 TecTienda Solo para Empleados</h3>
+            <h3>TecTienda Solo para Empleados</h3>
             <p>
                 Empleados registrados con hash Bcrypt, <code>LoginController</code>, protección de rutas con middleware <code>auth</code> / <code>guest</code> y vistas dinámicas con <code>@@auth</code>.
             </p>
@@ -145,7 +145,7 @@
                 <span class="semana-tag">Semana 16</span>
                 <span class="acceso-tag acceso-api">API REST · JSON</span>
             </div>
-            <h3>🔌 El Menú para Llevar (API)</h3>
+            <h3>El Menú para Llevar (API)</h3>
             <p>
                 Servicios REST en <code>routes/api.php</code> con <code>ProductoApiController</code> (<code>GET</code> listado, detalle con 404 y <code>POST</code> con validación 201 / 422).
             </p>
@@ -155,8 +155,8 @@
                 <span><code>POST</code> /api/productos</span>
             </div>
             <div class="modulo-acciones">
-                <a href="/api/productos" target="_blank" class="modulo-btn modulo-btn-primario">Abrir JSON ↗</a>
-                <a href="/api/productos/1" target="_blank" class="modulo-btn modulo-btn-secundario">Ver ID 1 ↗</a>
+                <a href="/api/productos" target="_blank" class="modulo-btn modulo-btn-primario">Abrir JSON</a>
+                <a href="/api/productos/1" target="_blank" class="modulo-btn modulo-btn-secundario">Ver ID 1</a>
             </div>
         </div>
     </div>

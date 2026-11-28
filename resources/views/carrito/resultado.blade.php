@@ -7,7 +7,7 @@
         <div class="detalle-header" style="margin-bottom: 1.25rem;">
             <div>
                 <span class="semana-tag">Carrito de compras</span>
-                <h2 style="margin: 0.45rem 0 0;">🛒 Estado de tu selección</h2>
+                <h2 style="margin: 0.45rem 0 0;">Estado de tu selección</h2>
             </div>
         </div>
 

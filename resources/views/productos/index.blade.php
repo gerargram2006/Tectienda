@@ -75,7 +75,7 @@
                         </td>
                         <td style="text-align: right; white-space: nowrap;">
                             <a href="/productos/{{ $producto->id }}" class="btn-ver">Ver</a>
-                            <a href="/carrito/{{ $producto->id }}" class="btn-carrito">🛒 Carrito</a>
+                            <a href="/carrito/{{ $producto->id }}" class="btn-carrito">Carrito</a>
                             @auth
                                 <a href="/productos/{{ $producto->id }}/edit" class="btn-editar">Editar</a>
                                 <form method="POST" action="/productos/{{ $producto->id }}" style="display:inline;">
