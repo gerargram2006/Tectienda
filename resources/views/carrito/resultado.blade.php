@@ -1,37 +1,46 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TecTienda - Carrito de Compras</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f6f8; padding: 40px; }
-        .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 500px; margin: 0 auto; }
-        .alert-success { background-color: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
-        .alert-danger { background-color: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
-        .detalle { border-top: 1px solid #eee; pt: 15px; margin-top: 15px; }
-    </style>
-</head>
-<body>
-<div class="card">
-    <h2>🛒 TecTienda - Estado del Carrito</h2>
+@extends('layouts.app')
 
-    @if($exito)
-        <div class="alert-success">
-            <strong>¡Éxito!</strong> {{ $mensaje }}
-        </div>
-    @else
-        <div class="alert-danger">
-            <strong>¡Atención!</strong> {{ $mensaje }}
-        </div>
-    @endif
+@section('titulo', 'Estado del Carrito')
 
-    <div class="detalle">
-        <h3>Detalles del Producto</h3>
-        <p><strong>Producto:</strong> {{ $producto->nombre }}</p>
-        <p><strong>Precio unitario:</strong> S/ {{ number_format($producto->precio, 2) }}</p>
-        <p><strong>Stock disponible en almacén:</strong> {{ $producto->stock }} unidades</p>
+@section('contenido')
+    <div class="detalle-card" style="max-width: 600px; margin: 1rem auto;">
+        <div class="detalle-header" style="margin-bottom: 1.25rem;">
+            <div>
+                <span class="semana-tag">Carrito de compras</span>
+                <h2 style="margin: 0.45rem 0 0;">🛒 Estado de tu selección</h2>
+            </div>
+        </div>
+
+        @if($exito)
+            <div class="alert-success">
+                <strong>¡Producto agregado!</strong> {{ $mensaje }}
+            </div>
+        @else
+            <div class="alert-danger">
+                <strong>Stock insuficiente:</strong> {{ $mensaje }}
+            </div>
+        @endif
+
+        <div class="detalle">
+            <div class="detalle-grid">
+                <div class="detalle-item">
+                    <span class="detalle-label">Producto</span>
+                    <strong>{{ $producto->nombre }}</strong>
+                </div>
+                <div class="detalle-item">
+                    <span class="detalle-label">Precio unitario</span>
+                    <strong style="color: var(--primario);">S/ {{ number_format($producto->precio, 2) }}</strong>
+                </div>
+                <div class="detalle-item">
+                    <span class="detalle-label">Stock en almacén</span>
+                    <strong>{{ $producto->stock }} unidades</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="detalle-acciones">
+            <a href="/productos" class="btn-crear">← Seguir viendo productos</a>
+            <a href="/productos/{{ $producto->id }}" class="modulo-btn modulo-btn-secundario">Ver detalle</a>
+        </div>
     </div>
-</div>
-</body>
-</html>
+@endsection

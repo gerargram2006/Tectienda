@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 class ResumenController extends Controller
 {
     /**
-     * Muestra en una sola página todo lo realizado en el proyecto TecTienda.
+     * Muestra en una sola página todo lo realizado en el proyecto TecTienda (Semanas 9 a 16).
      */
     public function index()
     {
@@ -23,11 +23,21 @@ class ResumenController extends Controller
             $totalVentas = (float) DB::table('pedidos')->sum('total');
         }
 
+        $totalClientes = DB::getSchemaBuilder()->hasTable('clientes')
+            ? DB::table('clientes')->count()
+            : 0;
+
+        $totalCategorias = DB::getSchemaBuilder()->hasTable('categorias')
+            ? DB::table('categorias')->count()
+            : 0;
+
         return view('resumen', compact(
             'totalProductos',
             'totalIntegrantes',
             'totalPedidos',
-            'totalVentas'
+            'totalVentas',
+            'totalClientes',
+            'totalCategorias'
         ));
     }
 }

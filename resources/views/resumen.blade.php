@@ -1,114 +1,163 @@
 @extends('layouts.app')
 
-@section('titulo', 'Tablero de Progreso - TecTienda')
+@section('titulo', 'Tablero de Progreso')
 
 @section('contenido')
-    <h1>Tablero de Progreso del Proyecto</h1>
-
-    <x-alerta>
-        Esta página resume todo lo desarrollado en TecTienda. Cada módulo tiene enlaces directos para probarlo.
-    </x-alerta>
-
-    <!-- Resumen numérico -->
-    <div class="resumen-numeros" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
-        <div style="background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.25rem; box-shadow: var(--sombra); text-align: center;">
-            <div style="font-size: 2rem; font-weight: 800; color: var(--primario);">{{ $totalProductos }}</div>
-            <div style="color: var(--texto-suave); font-size: 0.9rem;">Productos registrados</div>
+    <div class="encabezado-seccion">
+        <div>
+            <h1>Tablero General de TecTienda</h1>
+            <p class="hero-subtitulo">
+                Resumen unificado de la plataforma web y servicios REST construidos a lo largo de las <strong>Semanas 9 a 16</strong>.
+            </p>
         </div>
-        <div style="background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.25rem; box-shadow: var(--sombra); text-align: center;">
-            <div style="font-size: 2rem; font-weight: 800; color: var(--acento);">{{ $totalIntegrantes }}</div>
-            <div style="color: var(--texto-suave); font-size: 0.9rem;">Integrantes del equipo</div>
-        </div>
-        <div style="background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.25rem; box-shadow: var(--sombra); text-align: center;">
-            <div style="font-size: 2rem; font-weight: 800; color: #06b6d4;">{{ $totalPedidos }}</div>
-            <div style="color: var(--texto-suave); font-size: 0.9rem;">Pedidos registrados</div>
-        </div>
-        <div style="background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.25rem; box-shadow: var(--sombra); text-align: center;">
-            <div style="font-size: 2rem; font-weight: 800; color: #10b981;">S/ {{ number_format($totalVentas, 2) }}</div>
-            <div style="color: var(--texto-suave); font-size: 0.9ref;">Ventas totales</div>
+        <div>
+            @auth
+                <span class="estado-sesion estado-auth">🟢 Sesión activa: {{ Auth::user()->name }}</span>
+            @else
+                <span class="estado-sesion estado-guest">⚪ Modo visitante (acceso público)</span>
+            @endauth
         </div>
     </div>
 
-    <h2 style="margin-top: 2rem;">Módulos desarrollados</h2>
+    <!-- Indicadores numéricos en vivo desde MySQL -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-valor" style="color: var(--primario);">{{ $totalProductos }}</div>
+            <div class="kpi-etiqueta">Productos en catálogo</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-valor" style="color: #7c3aed;">{{ $totalIntegrantes }}</div>
+            <div class="kpi-etiqueta">Integrantes del equipo</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-valor" style="color: #0891b2;">{{ $totalClientes }}</div>
+            <div class="kpi-etiqueta">Clientes registrados</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-valor" style="color: #0284c7;">{{ $totalPedidos }}</div>
+            <div class="kpi-etiqueta">Pedidos registrados</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-valor" style="color: #059669;">S/ {{ number_format($totalVentas, 2) }}</div>
+            <div class="kpi-etiqueta">Ventas acumuladas</div>
+        </div>
+    </div>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+    <h2>Recorrido y Módulos del Proyecto</h2>
 
-        <!-- Catálogo de Productos -->
-        <div style="background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem; box-shadow: var(--sombra);">
-            <h3 style="margin-top: 0; color: var(--primario);">📦 Catálogo de Productos</h3>
-            <p style="color: var(--texto-suave); font-size: 0.9rem; margin-bottom: 1rem;">
-                CRUD completo de productos: listar, ver detalle, crear, editar y eliminar.
+    <div class="modulos-grid">
+        <!-- Semanas 9 y 10 -->
+        <div class="modulo-card">
+            <div class="modulo-top">
+                <span class="semana-tag">Semanas 9 – 10</span>
+                <span class="acceso-tag acceso-publico">Público</span>
+            </div>
+            <h3>🧱 Estructura Base y Vistas Blade</h3>
+            <p>
+                Layout maestro (<code>layouts.app</code>), migraciones iniciales de <code>productos</code> e <code>integrantes</code> y vistas públicas con componentes Blade.
             </p>
-            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                <a href="/productos" style="display: inline-block; padding: 0.5rem 1rem; background: #eef2ff; color: var(--primario); text-decoration: none; border-radius: 9px; font-weight: 700; font-size: 0.9rem;">Ver catálogo</a>
+            <div class="modulo-acciones">
+                <a href="/productos" class="modulo-btn modulo-btn-primario">Ver catálogo</a>
+                <a href="/integrantes" class="modulo-btn modulo-btn-secundario">Ver equipo</a>
+            </div>
+        </div>
+
+        <!-- Semanas 11 y 12 -->
+        <div class="modulo-card">
+            <div class="modulo-top">
+                <span class="semana-tag">Semanas 11 – 12</span>
+                <span class="acceso-tag acceso-auth">CRUD · Eloquent</span>
+            </div>
+            <h3>📦 Gestión CRUD de Productos</h3>
+            <p>
+                Flujo completo de creación, edición y eliminación en <code>ProductoController</code> con protección <code>@@csrf</code> y consultas Eloquent (<code>all</code>, <code>findOrFail</code>, <code>create</code>).
+            </p>
+            <div class="modulo-acciones">
+                <a href="/productos" class="modulo-btn modulo-btn-primario">Explorar productos</a>
                 @auth
-                    <a href="/productos/create" style="display: inline-block; padding: 0.5rem 1rem; background: var(--primario); color: #ffffff; text-decoration: none; border-radius: 9px; font-weight: 700; font-size: 0.9rem;">+ Nuevo producto</a>
+                    <a href="/productos/create" class="modulo-btn modulo-btn-acento">+ Nuevo producto</a>
+                @else
+                    <a href="/login" class="modulo-btn modulo-btn-secundario">🔒 Ingresar para editar</a>
                 @endauth
             </div>
         </div>
 
-        <!-- API de Productos -->
-        <div style="background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem; box-shadow: var(--sombra);">
-            <h3 style="margin-top: 0; color: var(--acento);">🔌 API de Productos</h3>
-            <p style="color: var(--texto-suave); font-size: 0.9rem; margin-bottom: 1rem;">
-                Endpoints REST para consultar y crear productos en formato JSON.
+        <!-- Semana 13 -->
+        <div class="modulo-card">
+            <div class="modulo-top">
+                <span class="semana-tag">Semana 13</span>
+                <span class="acceso-tag acceso-publico">Validación + Carrito</span>
+            </div>
+            <h3>🛡️ Validaciones, Clientes y Carrito</h3>
+            <p>
+                Migración de <code>clientes</code> con DNI único y columna <code>email</code>, reglas de validación en formularios y verificación de stock al agregar al carrito.
             </p>
-            <div style="display: flex; flex-direction: column; gap: 0.5rem; font-family: monospace; font-size: 0.85rem; color: var(--texto-suave);">
-                <div>GET /api/productos</div>
-                <div>GET /api/productos/{id}</div>
-                <div>POST /api/productos</div>
+            <div class="modulo-acciones">
+                <a href="/productos" class="modulo-btn modulo-btn-primario">Probar carrito</a>
+                @auth
+                    <a href="/integrantes/create" class="modulo-btn modulo-btn-secundario">+ Nuevo integrante</a>
+                @endauth
             </div>
         </div>
 
-        <!-- Integrantes -->
-        <div style="background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem; box-shadow: var(--sombra);">
-            <h3 style="margin-top: 0; color: #7c3aed;">👥 Integrantes del Equipo</h3>
-            <p style="color: var(--texto-suave); font-size: 0.9rem; margin-bottom: 1rem;">
-                CRUD de integrantes: registro, edición, eliminación y listado con roles.
+        <!-- Semana 14 -->
+        <div class="modulo-card">
+            <div class="modulo-top">
+                <span class="semana-tag">Semana 14</span>
+                <span class="acceso-tag acceso-auth">Query Builder</span>
+            </div>
+            <h3>📊 El Reporte del Gerente</h3>
+            <p>
+                Tablas <code>pedidos</code> y <code>categoria_id</code> en productos, consultas con <code>join</code> para ventas por cliente y <code>leftJoin</code> para detectar clientes sin compras.
             </p>
-            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                <a href="/integrantes" style="display: inline-block; padding: 0.5rem 1rem; background: #f5f3ff; color: #7c3aed; text-decoration: none; border-radius: 9px; font-weight: 700; font-size: 0.9rem;">Ver integrantes</a>
-                <a href="/integrantes/create" style="display: inline-block; padding: 0.5rem 1rem; background: #7c3aed; color: #ffffff; text-decoration: none; border-radius: 9px; font-weight: 700; font-size: 0.9rem;">+ Nuevo integrante</a>
+            <div class="modulo-acciones">
+                <a href="/reporte" class="modulo-btn modulo-btn-primario">
+                    @auth Ver reporte @else 🔒 Ver reporte (Login) @endauth
+                </a>
             </div>
         </div>
 
-        <!-- Reporte de Pedidos -->
-        <div style="background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem; box-shadow: var(--sombra);">
-            <h3 style="margin-top: 0; color: #06b6d4;">📊 Reporte del Gerente</h3>
-            <p style="color: var(--texto-suave); font-size: 0.9rem; margin-bottom: 1rem;">
-                Listado de pedidos con clientes y detección de clientes sin compras.
-            </p>
-            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                <a href="/reporte" style="display: inline-block; padding: 0.5rem 1rem; background: #ecfeff; color: #06b6d4; text-decoration: none; border-radius: 9px; font-weight: 700; font-size: 0.9rem;">Ver reporte</a>
+        <!-- Semana 15 -->
+        <div class="modulo-card">
+            <div class="modulo-top">
+                <span class="semana-tag">Semana 15</span>
+                <span class="acceso-tag acceso-auth">Middleware auth/guest</span>
             </div>
-        </div>
-
-        <!-- Autenticación -->
-        <div style="background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem; box-shadow: var(--sombra);">
-            <h3 style="margin-top: 0; color: #dc2626;">🔐 Autenticación</h3>
-            <p style="color: var(--texto-suave); font-size: 0.9rem; margin-bottom: 1rem;">
-                Inicio de sesión y cierre de sesión para proteger rutas de empleados.
+            <h3>🔐 TecTienda Solo para Empleados</h3>
+            <p>
+                Empleados registrados con hash Bcrypt, <code>LoginController</code>, protección de rutas con middleware <code>auth</code> / <code>guest</code> y vistas dinámicas con <code>@@auth</code>.
             </p>
-            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <div class="modulo-acciones">
                 @guest
-                    <a href="/login" style="display: inline-block; padding: 0.5rem 1rem; background: #fef2f2; color: #dc2626; text-decoration: none; border-radius: 9px; font-weight: 700; font-size: 0.9rem;">Iniciar sesión</a>
+                    <a href="/login" class="modulo-btn modulo-btn-acento">Iniciar sesión</a>
                 @else
-                    <a href="/logout" style="display: inline-block; padding: 0.5rem 1rem; background: #fef2f2; color: #dc2626; text-decoration: none; border-radius: 9px; font-weight: 700; font-size: 0.9rem;">Cerrar sesión</a>
+                    <form method="POST" action="/logout" class="form-inline-reset">
+                        @csrf
+                        <button type="submit" class="modulo-btn modulo-btn-peligro">Cerrar sesión ({{ Auth::user()->name }})</button>
+                    </form>
                 @endguest
             </div>
         </div>
 
-        <!-- Carrito de compras -->
-        <div style="background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem; box-shadow: var(--sombra);">
-            <h3 style="margin-top: 0; color: #10b981;">🛒 Carrito de Compras</h3>
-            <p style="color: var(--texto-suave); font-size: 0.9rem; margin-bottom: 1rem;">
-                Agregar productos al carrito con verificación de stock disponible.
+        <!-- Semana 16 -->
+        <div class="modulo-card">
+            <div class="modulo-top">
+                <span class="semana-tag">Semana 16</span>
+                <span class="acceso-tag acceso-api">API REST · JSON</span>
+            </div>
+            <h3>🔌 El Menú para Llevar (API)</h3>
+            <p>
+                Servicios REST en <code>routes/api.php</code> con <code>ProductoApiController</code> (<code>GET</code> listado, detalle con 404 y <code>POST</code> con validación 201 / 422).
             </p>
-            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                <a href="/productos" style="display: inline-block; padding: 0.5rem 1rem; background: #f0fdf4; color: #10b981; text-decoration: none; border-radius: 9px; font-weight: 700; font-size: 0.9rem;">Ir al catálogo y agregar</a>
+            <div class="api-endpoints">
+                <span><code>GET</code> /api/productos</span>
+                <span><code>GET</code> /api/productos/{id}</span>
+                <span><code>POST</code> /api/productos</span>
+            </div>
+            <div class="modulo-acciones">
+                <a href="/api/productos" target="_blank" class="modulo-btn modulo-btn-primario">Abrir JSON ↗</a>
+                <a href="/api/productos/1" target="_blank" class="modulo-btn modulo-btn-secundario">Ver ID 1 ↗</a>
             </div>
         </div>
-
     </div>
-
 @endsection

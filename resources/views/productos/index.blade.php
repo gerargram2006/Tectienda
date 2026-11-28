@@ -3,52 +3,96 @@
 @section('titulo', 'Catálogo de Productos')
 
 @section('contenido')
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
-        <h1 style="margin: 0;">Catálogo de TecTienda</h1>
+    @php
+        $totalItems = $productos->count();
+        $disponibles = $productos->where('stock', '>', 0)->count();
+        $agotados = $productos->where('stock', '<=', 0)->count();
+    @endphp
+
+    <div class="encabezado-seccion">
+        <div>
+            <h1>Catálogo de TecTienda</h1>
+            <p class="hero-subtitulo">
+                @auth
+                    Modo empleado activo — puedes registrar, editar y eliminar productos del inventario.
+                @else
+                    Explora nuestra tecnología disponible, revisa su detalle o agrégalos al carrito.
+                @endauth
+            </p>
+        </div>
 
         @auth
             <div>
-                <a href="/productos/create">+ Nuevo producto</a>
+                <a href="/productos/create" class="btn-crear">+ Nuevo producto</a>
             </div>
         @endauth
     </div>
 
     @if (session('mensaje'))
-        <div style="padding: 0.75rem 1rem; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; margin-bottom: 1.25rem; font-weight: 600;">
+        <div class="flash-exito">
             ✓ {{ session('mensaje') }}
         </div>
     @endif
 
+    <div class="resumen-strip">
+        <div class="resumen-chip">
+            <span class="chip-num">{{ $totalItems }}</span>
+            <span class="chip-label">Total productos</span>
+        </div>
+        <div class="resumen-chip">
+            <span class="chip-num" style="color: #059669;">{{ $disponibles }}</span>
+            <span class="chip-label">Con stock</span>
+        </div>
+        <div class="resumen-chip">
+            <span class="chip-num" style="color: #dc2626;">{{ $agotados }}</span>
+            <span class="chip-label">Agotados</span>
+        </div>
+    </div>
+
     <div class="tabla-contenedor">
-        <table border="1" style="width: 100%; text-align: left;">
+        <table class="tabla">
             <thead>
                 <tr>
-                    <th>Nombre</th>
+                    <th>Producto</th>
                     <th>Precio</th>
                     <th>Stock</th>
-                    @auth
-                        <th style="text-align: right;">Acciones</th>
-                    @endauth
+                    <th style="text-align: right;">Acciones</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach($productos as $producto)
+                @forelse($productos as $producto)
                     <tr>
-                        <td style="font-weight: 600;">{{ $producto->nombre }}</td>
-                        <td>S/ {{ number_format($producto->precio, 2) }}</td>
-                        <td>{{ $producto->stock }}</td>
-                        @auth
-                            <td style="text-align: right; white-space: nowrap;">
-                                <a href="/productos/{{ $producto->id }}/edit">Editar</a>
+                        <td style="font-weight: 600; color: #16203a;">{{ $producto->nombre }}</td>
+                        <td style="font-weight: 600;">S/ {{ number_format($producto->precio, 2) }}</td>
+                        <td>
+                            @if ($producto->stock == 0)
+                                <span class="badge-stock badge-agotado">Agotado</span>
+                            @elseif ($producto->stock < 5)
+                                <span class="badge-stock badge-bajo">{{ $producto->stock }} (¡Últimas!)</span>
+                            @else
+                                <span class="badge-stock badge-ok">{{ $producto->stock }} disponibles</span>
+                            @endif
+                        </td>
+                        <td style="text-align: right; white-space: nowrap;">
+                            <a href="/productos/{{ $producto->id }}" class="btn-ver">Ver</a>
+                            <a href="/carrito/{{ $producto->id }}" class="btn-carrito">🛒 Carrito</a>
+                            @auth
+                                <a href="/productos/{{ $producto->id }}/edit" class="btn-editar">Editar</a>
                                 <form method="POST" action="/productos/{{ $producto->id }}" style="display:inline;">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">Eliminar</button>
+                                    <button type="submit" class="btn-eliminar" onclick="return confirm('¿Seguro que deseas eliminar este producto?')">Eliminar</button>
                                 </form>
-                            </td>
-                        @endauth
+                            @endauth
+                        </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 2rem; color: var(--texto-suave);">
+                            Todavía no hay productos registrados en el catálogo.
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
