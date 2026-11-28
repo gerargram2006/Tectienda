@@ -11,5 +11,5 @@ class Producto extends Model
 
     protected $table = 'productos';
 
-    protected $fillable = ['nombre', 'precio', 'stock'];
+    protected $fillable = ['nombre', 'precio', 'stock', 'categoria_id'];
 }

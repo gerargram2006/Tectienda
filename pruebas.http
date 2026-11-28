@@ -1,0 +1,34 @@
+### GET listado completo de productos (JSON)
+GET http://127.0.0.1:8000/api/productos
+Accept: application/json
+
+### GET producto por ID existente
+GET http://127.0.0.1:8000/api/productos/1
+Accept: application/json
+
+### GET producto por ID inexistente (debe devolver 404)
+GET http://127.0.0.1:8000/api/productos/999
+Accept: application/json
+
+### POST crear producto completo (debe devolver 201 Created)
+POST http://127.0.0.1:8000/api/productos
+Content-Type: application/json
+Accept: application/json
+
+{
+    "nombre": "Webcam HD",
+    "precio": 99.90,
+    "stock": 5,
+    "categoria_id": 1
+}
+
+### POST crear producto omitiendo nombre (debe devolver 422 Unprocessable Content)
+POST http://127.0.0.1:8000/api/productos
+Content-Type: application/json
+Accept: application/json
+
+{
+    "precio": 99.90,
+    "stock": 5,
+    "categoria_id": 1
+}
